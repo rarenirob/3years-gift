@@ -1,0 +1,835 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow-x:hidden;
+
+    background:linear-gradient(
+        135deg,
+        #5d3a66,
+        #7d5a8f,
+        #a27bb6,
+        #d4b5e8
+    );
+
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+}
+
+body::before,
+body::after{
+    content:"";
+    position:fixed;
+    border-radius:50%;
+    filter:blur(100px);
+    z-index:0;
+}
+
+body::before{
+    width:500px;
+    height:500px;
+    background:rgba(255,255,255,.18);
+    top:-150px;
+    left:-150px;
+    animation:move1 12s ease-in-out infinite alternate;
+}
+
+body::after{
+    width:450px;
+    height:450px;
+    background:rgba(255,255,255,.15);
+    right:-150px;
+    bottom:-150px;
+    animation:move2 10s ease-in-out infinite alternate;
+}
+
+.container{
+
+    width:min(92%,420px);
+
+    margin:auto;
+
+    padding:30px;
+
+    background:white;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+
+    position:relative;
+
+    z-index:10;
+
+}
+
+img{
+
+    display:block;
+
+    width:100%;
+
+    max-width:350px;
+
+    height:auto;
+
+    margin:0 auto;
+
+    border-radius:15px;
+
+}
+
+h1{
+    color:#c084d2;
+    margin-bottom:10px;
+}
+
+p{
+    margin-bottom:20px;
+    line-height:1.8;
+}
+
+input,
+textarea{
+
+    width:100%;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    border:1px solid #ddd;
+
+    font-size:16px;
+
+    outline:none;
+
+    position:relative;
+    z-index:9999;
+}
+
+button{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#c084d2;
+
+    color:white;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    position:relative;
+
+    z-index:9999;
+
+    pointer-events:auto;
+}
+
+button:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 18px 35px rgba(192,132,210,.45);
+
+}
+/* =========================
+   LETTER
+========================= */
+
+.letter{
+
+    width:92%;
+    max-width:700px;
+
+    margin:20px auto;
+
+    padding:45px;
+
+    position:relative;
+
+    border-radius:18px;
+
+    overflow-y:auto;
+
+    max-height:85vh;
+
+    background:
+        url("../images/vintage-paper.jpg") center/cover no-repeat;
+
+    box-shadow:
+        0 18px 40px rgba(0,0,0,.28);
+
+}
+.letter>*{
+
+    position:relative;
+
+    z-index:2;
+
+}
+.letter p{
+
+    position:relative;
+
+    z-index:2;
+
+    font-family:Georgia, serif;
+
+    font-size:19px;
+
+    font-weight:600;
+
+    color:#4d3928;
+
+    text-align:justify;
+
+    line-height:2;
+
+    letter-spacing:.2px;
+
+}
+.greeting{
+
+    font-size:28px;
+
+    font-weight:700;
+
+    color:#4a2f1c;
+
+    text-align:left;
+
+    margin-bottom:20px;
+
+}
+
+@keyframes openLetter{
+
+    0%{
+
+        opacity:0;
+
+        transform:
+        perspective(1200px)
+        rotateX(-90deg)
+        scale(.85);
+
+    }
+
+    50%{
+
+        opacity:1;
+
+        transform:
+        perspective(1200px)
+        rotateX(12deg)
+        scale(1.02);
+
+    }
+
+    75%{
+
+        transform:
+        perspective(1200px)
+        rotateX(-4deg)
+        scale(.99);
+
+    }
+
+    100%{
+
+        opacity:1;
+
+        transform:
+        perspective(1200px)
+        rotateX(0deg)
+        scale(1);
+
+    }
+
+}
+/* =========================
+   HEARTS
+========================= */
+
+.hearts{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:1;
+
+}
+
+.hearts span{
+
+    position:absolute;
+
+    bottom:-60px;
+
+    font-size:24px;
+
+    animation:float 8s linear infinite;
+
+}
+
+.hearts span:nth-child(1){left:10%;animation-delay:0s;}
+.hearts span:nth-child(2){left:25%;animation-delay:1s;}
+.hearts span:nth-child(3){left:40%;animation-delay:2s;}
+.hearts span:nth-child(4){left:60%;animation-delay:3s;}
+.hearts span:nth-child(5){left:80%;animation-delay:4s;}
+.hearts span:nth-child(6){left:90%;animation-delay:5s;}
+
+@keyframes float{
+
+    from{
+
+        transform:translateY(0) scale(.7);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(-110vh) scale(1.4);
+
+        opacity:0;
+
+    }
+
+}
+
+
+
+.sparkle{
+
+    position:fixed;
+
+    color:white;
+
+    font-size:15px;
+
+    opacity:.7;
+
+    pointer-events:none;
+
+    animation:sparkle 8s linear infinite;
+
+    z-index:1;
+
+}
+
+@keyframes sparkle{
+
+    0%{
+
+        transform:translateY(110vh) scale(.4);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:translateY(-120px) scale(1.3);
+
+        opacity:0;
+
+    }
+
+}
+
+
+
+.sunflower{
+
+    position:fixed;
+
+    top:-80px;
+
+    font-size:34px;
+
+    pointer-events:none;
+
+    animation:fall 8s linear infinite;
+
+    z-index:1;
+
+}
+
+.sunflower:nth-child(1){left:5%;animation-delay:0s;}
+.sunflower:nth-child(2){left:20%;animation-delay:1s;}
+.sunflower:nth-child(3){left:35%;animation-delay:2s;}
+.sunflower:nth-child(4){left:55%;animation-delay:3s;}
+.sunflower:nth-child(5){left:75%;animation-delay:4s;}
+.sunflower:nth-child(6){left:90%;animation-delay:5s;}
+
+@keyframes fall{
+
+    from{
+
+        transform:translateY(-120px) rotate(0deg);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(110vh) rotate(360deg);
+
+        opacity:0;
+
+    }
+
+}
+/* =========================
+   SUNFLOWER GARDEN
+========================= */
+
+.sunflowerPage{
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    position:relative;
+    overflow:hidden;
+    text-align:center;
+
+    animation:popup .8s ease;
+}
+
+/* Bouquet */
+
+.bigSunflower{
+
+    width:220px;
+
+    opacity:0;
+
+    z-index:9999;
+
+    filter:
+    drop-shadow(0 0 40px rgba(255,215,0,.45));
+
+    animation:sunflowerZoom 2.8s ease forwards;
+
+}
+
+@keyframes sunflowerZoom{
+
+    0%{
+
+        opacity:0;
+
+        transform:scale(.2) rotate(-15deg);
+
+    }
+
+    60%{
+
+        opacity:1;
+
+        transform:scale(1.15) rotate(5deg);
+
+    }
+
+    100%{
+
+        opacity:1;
+
+        transform:scale(1) rotate(0deg);
+
+    }
+
+}
+.sunflowerPage h1{
+
+    margin-top:35px;
+
+    color:white;
+
+    font-size:36px;
+
+    opacity:0;
+
+    animation:fadeIn 1s forwards;
+
+    animation-delay:2.6s;
+
+}
+
+.sunflowerPage button{
+
+    margin-top:25px;
+
+    opacity:0;
+
+    animation:fadeIn 1s forwards;
+
+    animation-delay:3.2s;
+
+}
+
+@keyframes fadeIn{
+
+    to{
+        opacity:1;
+    }
+
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    .container,
+    .letter{
+
+        width:92%;
+
+        padding:20px;
+
+    }
+
+    button{
+
+        min-height:52px;
+
+        font-size:18px;
+
+    }
+
+    input,
+    textarea{
+
+        min-height:50px;
+
+        font-size:16px;
+
+    }
+
+    .bigFlower{
+
+        width:180px;
+        height:180px;
+
+    }
+
+}
+
+/* Background Animation */
+
+@keyframes bgMove{
+
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+
+}
+
+@keyframes popup{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px) scale(.95);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0) scale(1);
+
+    }
+
+}
+
+@keyframes move1{
+
+    from{
+        transform:translate(0,0);
+    }
+
+    to{
+        transform:translate(80px,60px);
+    }
+
+}
+
+@keyframes move2{
+
+    from{
+        transform:translate(0,0);
+    }
+
+    to{
+        transform:translate(-80px,-60px);
+    }
+
+}
+
+/* Touch Fix */
+
+button,
+input,
+textarea{
+
+    position:relative;
+    z-index:9999;
+
+}
+
+.hearts,
+.sparkle,
+.sunflower,
+.bigSunflower{
+
+    pointer-events:none;
+
+}
+
+.container,
+.letter{
+
+    position:relative;
+    z-index:999;
+
+}
+@keyframes bigFlowerZoom{
+
+    0%{
+        transform:translate(-50%,-50%) scale(0);
+        font-size:0;
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    60%{
+        transform:translate(-50%,-50%) scale(1.15);
+        font-size:110px;
+    }
+
+    100%{
+        transform:translate(-50%,-50%) scale(1);
+        font-size:135px;
+        opacity:1;
+    }
+
+}
+.polaroid{
+
+    background:white;
+
+    padding:12px 12px 45px;
+
+    border-radius:8px;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.25);
+
+    display:inline-block;
+
+    transform:rotate(-3deg);
+
+    transition:.4s;
+
+}
+
+.polaroid:hover{
+
+    transform:rotate(0deg) scale(1.05);
+
+}
+
+.polaroid img{
+
+    width:100%;
+
+    max-width:320px;
+
+    display:block;
+
+    border-radius:4px;
+
+}
+
+.caption{
+
+    margin-top:15px;
+
+    color:#555;
+
+    font-family:"Georgia",serif;
+
+    font-size:18px;
+
+}
+@media (max-width:768px){
+
+    body{
+        padding:15px;
+    }
+
+    .container,
+    .letter{
+
+        width:100%;
+
+        max-width:100%;
+
+        margin:0 auto;
+
+        padding:20px;
+
+    }
+
+    h1{
+
+        font-size:28px;
+
+    }
+
+    h2{
+
+        font-size:21px;
+
+    }
+
+    p{
+
+        font-size:17px;
+
+        text-align:center;
+
+    }
+
+    button{
+
+        width:100%;
+
+        max-width:250px;
+
+        margin:auto;
+
+        display:block;
+
+    }
+
+}
+@media (max-width:768px){
+
+    body{
+        padding:15px;
+    }
+
+    .container,
+    .letter{
+
+        width:95%;
+
+        padding:22px;
+
+        margin:15px auto;
+
+    }
+
+    .letter{
+
+        max-height:82vh;
+
+    }
+
+    h1{
+
+        font-size:28px;
+
+    }
+
+    h2{
+
+        font-size:21px;
+
+    }
+
+    .letter p{
+
+        font-size:16px;
+
+        line-height:1.9;
+
+        text-align:left;
+
+    }
+
+    button{
+
+        width:100%;
+
+        max-width:260px;
+
+        margin:auto;
+
+        display:block;
+
+    }
+
+}
+#noBtn{
+
+    width:140px;
+
+    position:relative;
+
+    transition:
+        left .25s ease,
+        top .25s ease;
+
+    transform:none !important;
+
+    z-index:9999;
+
+}
